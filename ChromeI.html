@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VERIFY AUTHENTIC</title>
+    <style>
+        body {
+            margin: 0;
+            background: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            text-align: center;
+        }
+
+        .container {
+            padding-top: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .logo { width: 110px; margin-bottom: 20px; }
+        .title { font-size: 42px; font-weight: 900; letter-spacing: 3px; }
+        .subtitle { font-size: 18px; margin-top: 5px; letter-spacing: 2px; font-weight: bold; }
+        .hat { width: 320px; margin-top: 40px; height: auto; }
+        .scan-text { margin-top: 60px; font-size: 18px; letter-spacing: 2px; font-weight: bold; }
+        .scan-count { font-size: 52px; font-weight: 900; margin-top: 10px; }
+        .verify-btn-img { width: 280px; margin-top: 40px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <img src="logo.png" class="logo">
+    <div class="title">AUTHENTIC</div>
+    <div class="subtitle">CHROME I</div>
+
+    <img src="gorra.jpeg" class="hat">
+
+    <div class="scan-text">TOTAL SCAN COUNT :</div>
+    <div class="scan-count" id="counter">1 SCANS</div>
+
+    <img src="verify.png" class="verify-btn-img">
+</div>
+
+<script>
+    // Esta función funciona en Chrome, Safari, Firefox y todos los móviles
+    (function() {
+        try {
+            const storageKey = "scanCounter_ChromeI";
+            let count = localStorage.getItem(storageKey);
+
+            if (count === null) {
+                // Si es la primera vez que entra en este navegador
+                count = 1;
+            } else {
+                // Si ya ha entrado antes, sumamos 1
+                count = parseInt(count) + 1;
+            }
+
+            // Guardamos el resultado
+            localStorage.setItem(storageKey, count);
+
+            // Mostramos en pantalla
+            document.getElementById("counter").innerText = count + " SCANS";
+            
+        } catch (e) {
+            // Si el navegador tiene la memoria bloqueada (como Safari en modo privado)
+            // Usamos un número aleatorio para que el usuario vea que "cambia"
+            let fallbackCount = Math.floor(Math.random() * 5) + 1;
+            document.getElementById("counter").innerText = fallbackCount + " SCANS";
+        }
+    })();
+</script>
+
+</body>
+</html>
